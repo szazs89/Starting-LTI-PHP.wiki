@@ -41,3 +41,13 @@ The following database configuration settings may be specified in the `config.ph
     CUSTOM_ANS_FIELDS - custom fields of the task table
 
 (The `DB_USERNAME` and `DB_PASSWORD` settings should be left empty for an SQLite database connection.)
+
+For secure connections and to be able to use Dynamic registration of LTI 1.3 (aka. LTI Advantage), the `KID` parameter and `PRIVATE_KEY` should also be set (e.g. from `openssl genrsa -traditional`).
+
+Furthermore, the following snippet may have to be also added to the apache webserver virtual host definition
+(see [@serverfaults](https://stackoverflow.com/questions/40494213/apache-destroying-authorization-header/47031629#47031629)
+for _Bearer Token Unable to Authenticate_):
+
+    SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1
+    SetEnvIf Content-Type "(.+)" HTTP_CONTENT_TYPE=$1
+    SetEnvIf Accept "(.+)" HTTP_ACCEPT=$1
