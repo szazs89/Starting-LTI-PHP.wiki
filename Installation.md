@@ -6,15 +6,15 @@ Locate the PHP source files in the `src` directory of this repository and extrac
 
 ## Database tables
 
-The application uses the following database tables:
+The application uses the following database table (set in `DB_TABLENAME_PREFIX` and `DB_TABLE_CUSTOM`):
 
-    mytool - a record for each student's answer and task parameters (can be set by `DB_TABLE_ANS`)
+    my_tool - a record for each student's answer and task parameters
 
-The table names may also have a prefix (see `DB_TABLENAME_PREFIX` setting above). The InnoDB database engine is recommended for the tables to ensure support for the integrity constraints.
+That is, table names may also have a prefix (see `DB_TABLENAME_PREFIX`). The InnoDB database engine is recommended for the tables to ensure support for the integrity constraints.
 
-The table `mytool` contains two obligatory fields `item_pk` (generated from timestamp) and `user_pk` (from `ltiStudentId`) and the other fields can be set by `CUSTOM_FIELDS` constant.
+The table `my_tool` contains two obligatory fields `item_pk` (generated from timestamp) and `user_pk` (from `ltiStudentId`) and the other fields can be set by `CUSTOM_FIELDS` constant.
 ```
-CREATE TABLE mytool (
+CREATE TABLE my_tool (
   item_pk int(11) NOT NULL,
   user_pk int(11) NOT NULL,
   ${CUSTOM_FIELDS},
@@ -29,13 +29,13 @@ In addition, the tables used by the LTI class library are also used.
 
 ## Configuration
 
-The following database configuration settings may be specified in the `config.php` file (use the `config-dist.php` file as a template):
+The following database configuration settings may be specified in the `config.php` file (use `config-dist.php` as a template):
 
-    DB_NAME - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost''' or '''sqlite:php-rating.sqlitedb'''
+    DB_NAME - a PDO connection string such as "mysql:dbname=MyDb;host=localhost" or "sqlite:php-rating.sqlitedb"
     DB_USERNAME - the database username with SELECT, INSERT, UPDATE and DELETE privileges for the database tables used by the application
     DB_PASSWORD - the password for the database user
-    DB_TABLENAME_PREFIX - an optional prefix to insert before each table name
-    DB_TABLE_CUSTOM - the custom name of the table used by the task
+    DB_TABLENAME_PREFIX - an optional prefix to insert before each table name (e.g., "my_")
+    DB_TABLE_CUSTOM - the custom name of the table used by the task (e.g., "tool")
     CUSTOM_FIELDS - custom fields of the task table
 
 (The `DB_USERNAME` and `DB_PASSWORD` settings should be left empty for an SQLite database connection.)
